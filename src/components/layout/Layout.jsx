@@ -1,0 +1,24 @@
+import { Outlet } from "react-router-dom";
+import Sidebar from "./Sidebar";
+import Navbar from "./Navbar";
+
+function Layout() {
+  return (
+    <div
+      className="flex h-screen overflow-hidden " style={{backgroundImage:'url(/image/1.jpg)', backgroundSize: 'cover'}}
+    
+    >
+      <Sidebar />
+
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <Navbar />
+
+        <main className="flex-1 overflow-y-auto p-6">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default Layout;
