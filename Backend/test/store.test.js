@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { testStore } from "./support/testStore.js";
+const member = { name: "احمد", date: "2026-12-01", phone: "0700000000", status: "فعال" };
+test("foreign keys, concurrent changes, attendance, backup and rollback", async (t) => {
+  const s = await testStore(t);
+  const memberId = await s.save("members", member);
+  await s.save("payments", { date: member.date, memberId, method: "نقدی", amount: "500" });
+  const item = { date: member.date, memberId, status: "حاضر", checkIn: "08:15" };
+  const results = await Promise.allSettled([s.save("attendance", item), s.save("attendance", item)]);
+  assert.equal(results.filter((r) => r.status === "fulfilled").length, 1);
+  const snapshot = await s.list();
+  assert.equal(snapshot.attendance[0].checkIn, item.checkIn);
+  const row = snapshot.members[0];
+  await assert.rejects(s.save("members", row, true), { code: "23503" });
+  const target = await testStore(t);
+  await assert.rejects(target.importAll({ ...snapshot, expenses: [{ amount: -1 }] }));
+  assert.equal((await target.list()).members.length, 0);
+  await target.importAll(snapshot);
+  const data = await target.list();
+  assert.equal(data.payments[0].memberId, data.members[0].id);
+  assert.equal(data.payments[0].amount, 500);
+  await assert.rejects(target.importAll(snapshot));
+  await s.save("members", { ...row, name: "علی" });
+  await assert.rejects(s.save("members", row));
+  await assert.rejects(s.save("members", row, true));
+});

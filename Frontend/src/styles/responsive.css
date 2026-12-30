@@ -1,0 +1,41 @@
+@media (max-width: 640px) {
+  thead {
+    display: none;
+  }
+  table,
+  tbody,
+  tr {
+    display: block;
+  }
+  tr {
+    border: 1px solid var(--line);
+    padding: 10px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+  td {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 2px;
+    align-items: center;
+  }
+  td:before {
+    content: attr(data-label);
+    color: var(--muted);
+    flex: none;
+  }
+  td:last-child {
+    border: none;
+  }
+}
+@media print {
+  aside,
+  button,
+  header {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+  }
+}

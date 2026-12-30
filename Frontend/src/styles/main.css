@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "./base.css";
+@import "./navigation.css";
+@import "./controls.css";
+@import "./responsive.css";
+@source "../";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--base);
+}

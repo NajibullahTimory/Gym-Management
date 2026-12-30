@@ -1,0 +1,84 @@
+@font-face {
+  font-family: Gym;
+  src: url(/font.woff2);
+  font-display: swap;
+}
+@layer base {
+  body {
+    --paper: #fff;
+    --base: #f4f6fa;
+    --line: #e2e7ef;
+    --text: #15233a;
+    --muted: #586880;
+    font-family: Gym, Arial, sans-serif;
+    @apply bg-surface text-ink text-base leading-7;
+  }
+  body.dark {
+    --paper: #162339;
+    --base: #0c1526;
+    --line: #2b3b55;
+    --text: #eef4ff;
+    --muted: #b0c0d7;
+    color-scheme: dark;
+  }
+  button {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 min-h-11 bg-teal-700 text-white font-semibold cursor-pointer transition-colors hover:bg-teal-800 disabled:opacity-50 disabled:cursor-default;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal-500;
+  }
+  h1 {
+    @apply text-xl md:text-2xl font-bold;
+  }
+  h2,
+  h3 {
+    @apply text-base font-bold;
+  }
+  p,
+  small {
+    @apply text-muted;
+  }
+  small {
+    @apply text-xs;
+  }
+  article,
+  form {
+    @apply min-w-0 rounded-2xl border border-line bg-paper p-4 sm:p-5 shadow-xs;
+  }
+  label {
+    @apply block min-w-0 font-medium;
+  }
+  input,
+  select {
+    @apply block w-full min-w-0 rounded-xl border border-line bg-surface text-ink px-3 py-2 my-1.5 min-h-11 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/15;
+  }
+  footer {
+    @apply flex flex-wrap items-center gap-3 mt-5;
+  }
+}
+@layer components {
+  .soft {
+    @apply bg-surface text-ink border border-line hover:border-teal-500 hover:bg-surface;
+  }
+  .green,
+  [role="status"] {
+    @apply text-teal-700 dark:text-teal-300;
+  }
+  .red,
+  [role="alert"] {
+    @apply text-rose-700 dark:text-rose-300;
+  }
+  .danger {
+    @apply bg-rose-700 hover:bg-rose-800;
+  }
+  .line {
+    @apply border-t border-line py-3;
+  }
+  .line small {
+    @apply block mt-1;
+  }
+  article h3,
+  form h2 {
+    @apply mb-3;
+  }
+}
